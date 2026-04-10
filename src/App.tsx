@@ -15,7 +15,7 @@ document.head.appendChild(styleTag);
 
 export default function App() {
   // --- 2. DE STATE (Het geheugen van je app) ---
-  const [isProUser, setIsProUser] = useState(true); // Zet op 'true' om Pro te testen
+  const [isProUser, setIsProUser] = useState(false); // Zet op 'true' om Pro te testen
   const [showPaywall, setShowPaywall] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [showReward, setShowReward] = useState(false);
@@ -119,7 +119,7 @@ export default function App() {
         <div style={{ textAlign: 'center', marginBottom: '20px' }}>
           <button
             style={textBtn}
-            onClick={() => setShowSettings(!showSettings)}
+            onClick={() => isProUser ? setShowSettings(!showSettings) : setShowPaywall(true)}
           >
             {showSettings
               ? 'Instellingen sluiten'
@@ -464,13 +464,20 @@ const modalContent = {
 };
 const buyButton = {
   width: '100%',
-  padding: '12px',
-  borderRadius: '10px',
+  padding: '16px', // Iets dikker voor een 'premium' gevoel
+  borderRadius: '14px', // Mooi afgerond
   border: 'none',
-  backgroundColor: '#3b82f6',
+  // Een subtiele gradient van lichtblauw naar donkerblauw
+  background: 'linear-gradient(145deg, #4da3ff, #357ae8)',
   color: '#fff',
   fontWeight: '900',
+  fontSize: '1rem', // Iets groter lettertype
+  letterSpacing: '1px', // Professionele letterafstand
   cursor: 'pointer',
+  // De Neumorphic schaduw die de knop laat 'zweven'
+  boxShadow: '6px 6px 12px #b8b9be, -2px -2px 8px rgba(255, 255, 255, 0.5)',
+  // Een zachte animatie voor als je eroverheen zweeft
+  transition: 'all 0.2s ease-in-out',
 };
 const themeControl = {
   display: 'flex',
